@@ -151,6 +151,21 @@ an organizational governance and risk management discipline — not just a techn
 
 ---
 
+### CNSA 2.0 / Post-Quantum Cryptography (PQC)
+| Field | Details |
+|---|---|
+| **Issuing Body** | National Security Agency (NSA) — Commercial National Security Algorithm Suite (CNSA); NIST — underlying PQC algorithm standards (FIPS 203/204/205) |
+| **Current Version** | CNSA 2.0; NIST SP 1800-38 (Migration to Post-Quantum Cryptography) |
+| **URL** | https://www.nsa.gov/Cybersecurity/Post-Quantum-Cryptography-Resource-Hub |
+| **Domain** | Cryptographic algorithm transition planning — migrating RSA/elliptic-curve-dependent systems to quantum-resistant algorithms |
+| **Structure** | Phased migration timeline (new-acquisition compliance, then legacy National Security System phase-out) tied to NIST's standardized PQC algorithm set |
+| **Use in This Program** | Referenced for findings involving cryptographic-infrastructure risk, including AI-driven cryptanalysis advisories |
+| **Who Uses It** | US federal agencies and National Security Systems operators (mandatory); broadly recommended for any organization with RSA/ECC-dependent cryptography |
+
+**Added to this program:** 2026-12-07 — first referenced for RR-181, logging the 2026-12-02 joint NSA/CISA/ONCD statement on recent AI-driven advances in cryptographic capability and NSA's accompanying advisory urging immediate acceleration of the PQC transition for National Security Systems. Added because this is this program's first finding whose primary control recommendation is cryptographic-algorithm migration rather than patching, access control, or governance process — CNSA 2.0 and NIST SP 1800-38 give the program a documented framework reference for any future cryptographic-transition finding.
+
+---
+
 ## AI / ML Governance Frameworks
 
 ### NIST AI Risk Management Framework (NIST AI RMF)
@@ -334,5 +349,5 @@ CISA KEV      →  Actively exploited vulnerabilities
 
 ---
 
-*Framework Reference Map v1.2 — Blaise Kingko GRC Intelligence Program*  
-*Last Updated: 2026-10-12 — updated FedRAMP entry to reflect the FedRAMP 20x/CR26 modernization (Key Security Indicators and machine-readable evidence for Classes A-C)*
+*Framework Reference Map v1.3 — Blaise Kingko GRC Intelligence Program*  
+*Last Updated: 2026-12-07 — added CNSA 2.0 / Post-Quantum Cryptography entry following the 2026-12-02 NSA/CISA/ONCD joint statement and NSA's accelerated PQC-transition advisory (RR-181)*

@@ -1,0 +1,23 @@
+# Risk Assessment
+## Federal Agency Breach Cluster (November 2026)
+
+## Risk Scoring
+| Method | Score | Rating |
+|---|---|---|
+| Likelihood × Impact Matrix | 5 × 5 = 25 | Critical |
+| Qualitative (Third-Party/Regulatory Counterparty Risk) | Very High — simultaneous, independent compromise across three federal systems | Critical |
+
+**Likelihood = 5 (confirmed, already occurred):** These are not theoretical exposures — unauthorized access or a "cybersecurity incident" has been confirmed at all three primary entities, and the AWS EIP takeover capability was independently demonstrated by researchers against live Treasury subdomains.
+**Impact = 5 (systemic/regulatory):** Impact runs through two channels distinct from a typical vendor breach: (1) direct operational disruption to regulatory filing infrastructure that regulated financial institutions depend on to meet legal obligations, and (2) erosion of the trust assumption that federal law-enforcement and financial-intelligence data is reliably available and uncompromised — an assumption many GRC and AML/BSA programs build into their own control design without ever testing it.
+
+## Risk Narrative
+No single organization can "patch" a federal agency, which is precisely what makes this cluster a distinct risk category from a typical vendor or supply-chain finding: it is a correlated dependency risk that sits outside the standard third-party risk management (TPRM) scope most programs define, because FinCEN, NCIC, and the intelligence community are not vendors an organization selects or can decline to use — they are mandatory regulatory and law-enforcement counterparties. A financial institution with BSA filing obligations has no alternative e-filing channel if FinCEN systems are degraded; a bank's fraud and AML program that cross-references customer or transaction data against law-enforcement watchlists inherits risk if the integrity of NCIC-adjacent data is in question; and any organization that treats a ".gov" domain as an inherently trustworthy endpoint (for phishing-awareness training, for automated compliance data pulls, for verifying a counterparty's regulatory status) inherits risk from the Treasury AWS EIP takeover exposure, which is not merely theoretical but was independently demonstrated by outside researchers against live federal subdomains for the cost of $3 per claimed IP address. The 90+-day gap between Intruder's August 2026 disclosure and this report, with the issue still unresolved, is itself a risk-management data point: it shows that even a well-resourced federal agency can fail to close a low-complexity, cheaply remediated finding (removing a dangling DNS record) within a timeframe this program would flag as a material SLA breach if observed at a commercial vendor.
+
+## Framework Control Gaps
+- **NIST 800-53 SR-6 (Supplier Assessments and Reviews) / SR-2 (Supply Chain Risk Management Plan):** Most TPRM programs do not formally assess "the federal regulator we file with" as a supply-chain dependency with its own risk profile, continuity plan, and incident-notification expectations — this incident cluster argues that gap should close.
+- **NIST 800-53 SC-7 (Boundary Protection) / CM-8 (System Component Inventory):** The Treasury EIP exposure is a textbook case of inadequate decommissioning hygiene — a released cloud resource whose DNS record was never cleaned up, which any organization running infrastructure on dynamic cloud IP space should treat as a standing audit item, not a one-time check.
+- **NIST CSF 2.0 GV.SC-07 (Supply chain risk is identified, assessed, and managed):** Governance should explicitly acknowledge dependency on federal-system availability and integrity within AML/BSA and law-enforcement-data-reliant control narratives.
+- **ISO 27001 A.5.19 (Information security in supplier relationships):** Extend the organization's definition of "supplier relationship" to include mandatory regulatory-filing infrastructure for contingency-planning purposes.
+
+## Residual Risk Statement
+Residual risk is High and largely outside the direct control of any single regulated entity: an organization cannot remediate a federal agency's own security posture. The practically addressable residual risk is in the organization's own contingency planning (alternate processes if BSA e-filing is degraded, heightened scrutiny of any communication claiming to originate from a .gov domain during this period, and a documented acknowledgment in the risk register that federal-system availability/integrity is a dependency, not a given) rather than in a technical control an organization can apply directly to the affected federal systems.

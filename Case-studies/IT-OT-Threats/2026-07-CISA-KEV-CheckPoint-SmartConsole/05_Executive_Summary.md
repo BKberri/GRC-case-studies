@@ -17,3 +17,13 @@ This is not a compromise of a single system — it is a compromise of the contro
 
 ## Bottom Line
 Leadership should confirm this week whether our firewall management system was ever reachable from the open internet — that single configuration detail determines whether this is a "patch and move on" or a "patch and investigate" situation.
+
+
+---
+
+## UPDATE — 2026-11-25: This Is No Longer a "Small Number of Customers" Situation
+
+What the vendor described in July as narrow, targeted exploitation is now a confirmed campaign against **24 management servers at 22 organizations worldwide**, suspected to be run with AI-assisted attack tooling. The attacker stole certificate-authority material and disabled live firewall policy on compromised systems, and in some cases may still have access today. If our Management Server was ever internet-reachable without Trusted Client restriction during 2026-10-17 through 2026-11-02, leadership should treat this as a probable-compromise investigation, not a patch-verification exercise. Risk rating remains Critical and has moved to the top of that band (score 25 of 25).
+
+### Immediate Ask
+Confirm, this week, whether our Management Server's exposure window overlapped with the October 17 – November 2, 2026 campaign window, and if so, escalate directly to incident response rather than closing this out as a standard patch cycle.

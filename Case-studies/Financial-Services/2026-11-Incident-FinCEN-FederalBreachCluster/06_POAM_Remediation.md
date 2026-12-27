@@ -1,0 +1,20 @@
+# Plan of Action & Milestones (POA&M)
+## Federal Agency Breach Cluster (November 2026)
+**Date Opened:** 2026-11-30 | **Source:** Press reporting / independent research | **Risk Rating:** Critical | **Target Closure:** 2026-12-14
+
+## POA&M Table
+| Item ID | Weakness / Finding | Affected System | Control Reference | Responsible Role | Planned Action | Milestone 1 | Milestone 2 | Milestone 3 | Target Date | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| POA-202611-001 | No documented contingency plan for FinCEN/BSA E-Filing System unavailability | AML/BSA compliance program | GV.SC-07, SR-6 | Compliance / GRC | Add named scenario and manual fallback procedure to AML/BSA continuity plan | 2026-12-02: Draft scenario and fallback steps | 2026-12-09: Review with compliance leadership | 2026-12-14: Finalize in continuity plan | 2026-12-14 | Open |
+| POA-202611-002 | Released AWS Elastic IPs may retain dangling DNS records (same class of gap found at Treasury) | Organization's own AWS cloud environment | SC-7, CM-8 | Cloud Security / DevOps | Audit all DNS zones for records pointing to IPs the organization no longer controls; add DNS-record removal as a mandatory step in the EIP release runbook | 2026-12-03: Pull current DNS zone export and cross-reference against active EIP allocations | 2026-12-08: Remediate any dangling records found | 2026-12-10: Update decommissioning runbook and automate the check going forward | 2026-12-10 | Open |
+| POA-202611-003 | TPRM/supply-chain taxonomy does not explicitly name federal regulatory-filing or law-enforcement-data infrastructure as a dependency | GRC risk register / TPRM framework | SR-6, A.5.19 | GRC / Risk Management | Add "federal regulatory-filing infrastructure" as a named dependency category in the risk register with a documented contingency posture | 2026-12-05: Draft register entry and dependency narrative | 2026-12-12: Review in next risk committee cycle | 2026-12-14: Formalize | 2026-12-14 | Open |
+| POA-202611-004 | Heightened phishing/verification risk from .gov-domain trust assumption given demonstrated EIP takeover technique | Security awareness program | AC-6, A.8.5 | Security Awareness | Issue a brief internal advisory reminding staff and automation owners not to assume a .gov domain is inherently safe during this disclosed exposure window | 2026-12-02: Draft advisory | 2026-12-03: Distribute | — | 2026-12-03 | Open |
+
+## Remediation Narrative
+The most directly actionable item is POA-202611-002: this organization cannot remediate the federal agencies' own incidents, but it can and should confirm it has not left the same class of cloud-hygiene gap open in its own environment. Pull a current export of all DNS records in organization-controlled zones, cross-reference every record resolving to an AWS Elastic IP against the current, actively-allocated EIP inventory, and treat any mismatch (a DNS record pointing to an IP no longer owned by the organization) as an emergency finding requiring immediate removal, since an attacker who claims that released IP controls what the still-trusted subdomain serves. Going forward, make DNS-record removal a hard gate in the Elastic IP decommissioning runbook rather than a manual afterthought — automate a periodic reconciliation job if one does not already exist.
+
+## Compensating Controls
+Until the DNS/EIP reconciliation audit (POA-202611-002) is complete, treat all outbound automation and compliance-verification processes that resolve third-party or government subdomains with standard certificate/identity verification rather than bare DNS trust.
+
+## Verification & Closure Criteria
+Closure requires: (1) completed DNS-to-EIP reconciliation audit with zero unresolved dangling records, (2) EIP decommissioning runbook updated and, where feasible, an automated periodic check implemented, (3) AML/BSA continuity plan updated with the FinCEN-unavailability scenario and reviewed by compliance leadership, and (4) the security-awareness advisory issued and acknowledged.

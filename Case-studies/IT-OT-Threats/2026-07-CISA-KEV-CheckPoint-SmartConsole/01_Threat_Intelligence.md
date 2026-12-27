@@ -45,3 +45,29 @@ SmartConsole and the Management Server it connects to are not just another manag
 
 ## Risk Rating
 **Critical** — CVSS 9.3, confirmed active exploitation of a firewall management-plane authentication bypass, 3-day federal remediation mandate, and two related critical/high vulnerabilities patched in the same advisory that compound risk in the same misconfiguration scenario.
+
+
+---
+
+## UPDATE — 2026-11-25: GT13 AI-Driven Exploitation Campaign Confirmed at Scale
+
+What began as Check Point's July 2026 disclosure of exploitation against "a small number of customers" has escalated into a confirmed, broad campaign. Security researchers (GreyNoise, corroborated by Mandiant/Hive Security reporting and covered by The Hacker News, SecurityAffairs, and CSO Online on 2026-11-25) identified a threat cluster designated **GT13** that compromised **24 Check Point Security Management servers across 22 organizations globally**, exploiting this same authentication bypass (CVE-2026-16232), between approximately 2026-10-17 and 2026-11-02 — activity that continued well past the original July disclosure and patch release.
+
+- **Suspected AI-driven tooling:** GreyNoise attributes the campaign's operational pattern (probe cadence, target selection, and exploitation consistency across geographically dispersed targets) to suspected AI-assisted or AI-orchestrated offensive tooling rather than a traditional manual operator — this program's second documented case of this attack class after Storm-3168/JADEPUFFER (2026-09-25, Azure).
+- **Post-exploitation actions confirmed:** the actor stole Certificate Authority (CA) material from compromised Management Servers, unloaded (disabled) live firewall policy on affected gateways, and in at least a subset of cases is assessed to retain standing access as of the report date.
+- **Attribution confidence:** Moderate — tied to the same CVE, infrastructure fingerprinting, and behavioral pattern across the 22 affected organizations; no nation-state attribution has been publicly asserted.
+- **Escalation condition met:** this is new evidence of active, large-scale exploitation of an already-registered CVE (Section 1 escalation criteria) — logged as a register UPDATE (RR-037-REV) rather than a new row, since the CVE ID, vendor, and product are unchanged from the original RR-037 entry.
+
+### Revised Risk Scoring
+| Dimension | Original (2026-07-27) | Revised (2026-11-25) | Rationale for Change |
+|---|---|---|---|
+| Likelihood | 4 (confirmed but scoped to "a small number of customers") | **5 (actively exploited in the wild, broadly)** | GT13 confirms 22 organizations/24 servers compromised, not a small/bounded set |
+| Impact | 5 | 5 (unchanged) | Full administrative control over firewall policy remains the ceiling impact |
+| Risk Score | 20 | **25** | 5 × 5 |
+| Risk Rating | Critical | Critical (unchanged band, now at ceiling) | 20-25 band |
+
+### Additional Intelligence Source Links (2026-11-25 update)
+- The Hacker News: https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html
+- SecurityAffairs: https://securityaffairs.com/203946/hacking/gt13-ai-assisted-hackers-target-22-organizations-through-check-point-servers.html
+- CSO Online: https://www.csoonline.com/article/4253068/check-point-security-management-servers-hit-in-global-cyberattack-campaign.html
+- BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-compromise-check-point-servers-in-22-organizations/
